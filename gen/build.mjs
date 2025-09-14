@@ -238,7 +238,7 @@ function generateHTML(holiday, prevDate, nextDate) {
             flex-direction: column;
             justify-content: flex-end;
             align-items: center;
-            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-family: 'Comic Sans MS', 'Times New Roman', cursive, sans-serif;
             color: white;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
             position: relative;
@@ -562,7 +562,7 @@ function generateHTML(holiday, prevDate, nextDate) {
         .nav-arrow {
             position: fixed;
             font-size: 2.5rem;
-            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-family: 'Comic Sans MS', 'Times New Roman', cursive, sans-serif;
             text-decoration: none;
             background: linear-gradient(45deg, #ff0000, #ff8000, #ffff00, #80ff00, #00ff00, #00ff80, #00ffff, #0080ff, #0000ff, #8000ff, #ff00ff, #ff0080);
             background-size: 300% 300%;
@@ -1024,9 +1024,9 @@ function generateHTML(holiday, prevDate, nextDate) {
     </style>
 </head>
 <body>
-    <a href="${prevDate}.html" class="nav-arrow prev" title="Previous day">‹</a>
-    <a href="${nextDate}.html" class="nav-arrow next" title="Next day">›</a>
-    <a href="index.html" class="nav-arrow home" title="Home">🏠</a>
+    <a href="${prevDate}.html" class="nav-arrow prev" title="Previous day" rel="prefetch prerender">‹</a>
+    <a href="${nextDate}.html" class="nav-arrow next" title="Next day" rel="prefetch prerender">›</a>
+    <a href="index.html" class="nav-arrow home" title="Home" rel="prefetch prerender">🏠</a>
     
     <div class="content">
         <h2 class="holiday-date">${holiday.Month} ${holiday.Day}</h2>
@@ -1629,7 +1629,7 @@ function generateIndexHTML(holidays) {
     const dateDisplay = `${holiday.Month} ${holiday.Day}`;
     const randomEmojis = generateRandomEmojis();
 
-    return `<li><a href="${filename}">${dateDisplay} - ${holiday.Greetings} ${holiday.Holiday} ${randomEmojis}</a></li>`;
+    return `<li><a href="${filename}" rel="prefetch prerender">${dateDisplay} - ${holiday.Greetings} ${holiday.Holiday} ${randomEmojis}</a></li>`;
   }).join("\n        ");
 
   // Create holidays data for JavaScript
@@ -1660,7 +1660,7 @@ function generateIndexHTML(holidays) {
         body {
             background-repeat: repeat;
             background-position: center;
-            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-family: 'Comic Sans MS', 'Times New Roman', cursive, sans-serif;
             padding: 2rem;
             transition: background-image 0.5s ease-in-out;
         }
